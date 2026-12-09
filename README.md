@@ -3,6 +3,9 @@
 A small pipeline that tracks every change in a MySQL database.
 
 Debezium reads the MySQL binlog and sends each insert, update and delete to Kafka. A Node.js consumer reads those events. It logs each one as JSON and counts it in Prometheus. Fluent Bit ships the logs to Elasticsearch, and Grafana shows both.
+## Architecture 
+
+![alt text](image-1.png)
 
 ## How to run
 
