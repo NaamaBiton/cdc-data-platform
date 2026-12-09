@@ -38,6 +38,12 @@ UPDATE todos SET done = TRUE WHERE id = 1;
 DELETE FROM todos WHERE title = 'Buy milk';
 ```
 
+The raw Debezium messages inside Kafka
+```bash
+docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh \
+  --bootstrap-server localhost:9092 --topic cdc.events --from-beginning
+  ```
+  
 Watch the events with `docker-compose logs -f consumer`, or open the dashboard in Grafana.
 
 ## Architecture
