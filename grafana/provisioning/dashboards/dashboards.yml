@@ -1,0 +1,8 @@
+# Tells Grafana to load every dashboard JSON file from this folder on startup.
+apiVersion: 1
+
+providers:
+  - name: default
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

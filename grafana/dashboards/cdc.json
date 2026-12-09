@@ -1,0 +1,62 @@
+{
+  "uid": "cdc-overview",
+  "title": "CDC Overview",
+  "schemaVersion": 39,
+  "time": { "from": "now-1h", "to": "now" },
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "piechart",
+      "title": "Changes in the last hour by operation (Prometheus)",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 10, "w": 10, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "expr": "round(sum by (operation) (increase(cdc_events_total{operation=~\"insert|update|delete\"}[1h])))",
+          "legendFormat": "{{operation}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "pieType": "pie",
+        "displayLabels": ["name", "value"],
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "legend": { "displayMode": "table", "placement": "right", "values": ["value"] }
+      },
+      "fieldConfig": { "defaults": { "decimals": 0 }, "overrides": [] }
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "CDC events - raw list (Elasticsearch)",
+      "datasource": { "type": "elasticsearch", "uid": "elasticsearch" },
+      "gridPos": { "h": 14, "w": 24, "x": 0, "y": 10 },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "elasticsearch", "uid": "elasticsearch" },
+          "query": "action:CDC_EVENT",
+          "timeField": "@timestamp",
+          "metrics": [{ "id": "1", "type": "raw_data", "settings": { "size": "500" } }],
+          "bucketAggs": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true, "_index": true, "_type": true, "highlight": true, "sort": true,
+              "container_id": true, "container_name": true, "source": true,
+              "level": true, "service": true, "timestamp": true, "action": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
