@@ -3,9 +3,6 @@
 A small pipeline that tracks every change in a MySQL database.
 
 Debezium reads the MySQL binlog and sends each insert, update and delete to Kafka. A Node.js consumer reads those events. It logs each one as JSON and counts it in Prometheus. Fluent Bit ships the logs to Elasticsearch, and Grafana shows both.
-## Architecture 
-
-![alt text](image-1.png)
 
 ## How to run
 
@@ -45,11 +42,7 @@ Watch the events with `docker-compose logs -f consumer`, or open the dashboard i
 
 ## Architecture
 
-```
-MySQL -> Debezium (Kafka Connect) -> Kafka -> Node.js consumer
-                                                  |-> logs    -> Fluent Bit -> Elasticsearch -> Grafana
-                                                  |-> metrics -> Prometheus               -> Grafana
-```
+![alt text](image-1.png)
 
 - **mysql**: the database. On first start it runs `db/schema.sql` and `db/seed.sql`. These create the tables, the default user (`admin` / `admin123`) and a `debezium` user with replication permissions.
 - **kafka**: a single broker.
